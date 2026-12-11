@@ -2,7 +2,8 @@
  * Editable content for Satyabhan Singh's personal portfolio.
  *
  * Only information supplied by the client is stated as fact (name, roles, companies, dates, phone, website).
- * No achievements, revenue, clients, project values, metrics or logos are invented.
+ * No achievements, revenue, clients, project values or metrics are invented.
+ * Company logos: Orent's were supplied by the client; the others were taken from each company's own website.
  * Optional fields left empty are hidden on the page (email, linkedin).
  */
 
@@ -27,16 +28,28 @@ export const person = {
   ],
 };
 
-export type Role = { company: string; role: string; period: string; start: number; current?: boolean; area: string };
+export type Logo = { src: string; w: number; h: number };
+export type Role = { company: string; role: string; period: string; start: number; current?: boolean; area: string; logo: Logo };
+
+/** Logos (height 120px). The Orent "on dark" file is for dark backgrounds; the others sit on a light chip. */
+export const logos = {
+  orent: { src: "/images/logos/orent-on-light.png", w: 388, h: 120 },
+  orentOnDark: { src: "/images/logos/orent-on-dark.png", w: 390, h: 120 },
+  polux: { src: "/images/logos/polux.png", w: 515, h: 120 },
+  mayfair: { src: "/images/logos/mayfair.png", w: 352, h: 120 },
+  glowmac: { src: "/images/logos/glowmac.png", w: 958, h: 120 },
+  finecrete: { src: "/images/logos/finecrete.png", w: 715, h: 120 },
+  magicrete: { src: "/images/logos/magicrete.png", w: 456, h: 120 },
+} satisfies Record<string, Logo>;
 
 /** Reverse chronological. `area` is a neutral description of the field, not a claim of achievements. */
 export const experience: Role[] = [
-  { company: "Orent Lighting and Poles", role: "Vice President", period: "Nov 2026 — Present", start: 2026, current: true, area: "Lighting & decorative poles" },
-  { company: "Polux Lighting and Poles", role: "Vice President", period: "Jul 2025 — Nov 2025", start: 2025, area: "Lighting & decorative poles" },
-  { company: "Mayfair Lighting and Poles", role: "Marketing Manager", period: "Mar 2020 — Jul 2025", start: 2020, area: "Lighting & decorative poles" },
-  { company: "Glowmac", role: "Senior Manager", period: "Sep 2018 — Feb 2020", start: 2018, area: "Senior management" },
-  { company: "Finecrete Eco-crete", role: "Sales Manager", period: "Sep 2017 — Aug 2018", start: 2017, area: "Building materials" },
-  { company: "Magicrete Building Solutions", role: "Business Development Manager", period: "Mar 2013 — Aug 2017", start: 2013, area: "Building materials" },
+  { company: "Orent Lighting and Poles", role: "Vice President", period: "Nov 2026 — Present", start: 2026, current: true, area: "Lighting & decorative poles", logo: logos.orent },
+  { company: "Polux Lighting and Poles", role: "Vice President", period: "Jul 2025 — Nov 2025", start: 2025, area: "Lighting & decorative poles", logo: logos.polux },
+  { company: "Mayfair Lighting and Poles", role: "Marketing Manager", period: "Mar 2020 — Jul 2025", start: 2020, area: "Lighting & decorative poles", logo: logos.mayfair },
+  { company: "Glowmac", role: "Senior Manager", period: "Sep 2018 — Feb 2020", start: 2018, area: "Senior management", logo: logos.glowmac },
+  { company: "Finecrete Eco-crete", role: "Sales Manager", period: "Sep 2017 — Aug 2018", start: 2017, area: "Building materials", logo: logos.finecrete },
+  { company: "Magicrete Building Solutions", role: "Business Development Manager", period: "Mar 2013 — Aug 2017", start: 2013, area: "Building materials", logo: logos.magicrete },
 ];
 
 /** Career progression for the horizontal journey, oldest first. Chapter titles describe the type of role only. */

@@ -1,4 +1,5 @@
-import { person } from "@/content/profile";
+import { logos, person } from "@/content/profile";
+import CompanyLogo from "@/components/ui/CompanyLogo";
 import { Reveal, RevealItem, SplitHeading } from "@/components/ui/Reveal";
 
 export default function Contact() {
@@ -29,6 +30,9 @@ export default function Contact() {
             </div>
           </div>
           <Reveal as="ul" className="glass divide-y divide-white/10 rounded-[28px] px-7 md:px-10">
+            <RevealItem as="li" className="py-7">
+              <CompanyLogo logo={logos.orentOnDark} alt={`${person.company} logo`} height={44} maxWidth={200} chip={false} />
+            </RevealItem>
             {rows.map((r) => (
               <RevealItem as="li" key={r.label} className="flex flex-col gap-1 py-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                 <span className="text-xs uppercase tracking-[0.25em] text-blush">{r.label}</span>

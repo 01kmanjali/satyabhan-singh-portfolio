@@ -18,7 +18,8 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { person } from "@/content/profile";
+import { logos, person } from "@/content/profile";
+import CompanyLogo from "@/components/ui/CompanyLogo";
 import { useIsMobile, useMedia, useReducedMotion } from "@/lib/useMedia";
 import ScrollCue from "@/components/ui/ScrollCue";
 import { cam, resetCam } from "./state";
@@ -49,6 +50,7 @@ function StaticHero() {
         <Image src="/images/satyabhan-cutout.png" alt={`Portrait of ${person.name}`} fill priority sizes="(max-width: 768px) 100vw, 55vw" className="object-contain object-bottom opacity-90" />
       </div>
       <div className="relative z-10 max-w-xl">
+        <CompanyLogo logo={logos.orentOnDark} alt={person.company} height={40} maxWidth={160} chip={false} className="mb-6" />
         <p className="eyebrow mb-6">{person.title} · {person.company}</p>
         <h1 className="h-display text-6xl md:text-8xl">{person.firstName}<br /><span className="grad italic">{person.lastName}</span></h1>
         <p className="mt-6 max-w-md text-lg text-white">{HEADLINE.join(" ")}</p>
@@ -164,7 +166,7 @@ export default function CinematicPortraitHero() {
           <h1 className="h-display text-[clamp(3.4rem,10vw,10.5rem)]"><Lines lines={[person.firstName, <em key="l" className="grad">{person.lastName}</em>]} /></h1>
           <div className="fade max-w-xs pb-3 text-sm leading-relaxed text-mist">
             <p className="mb-1 text-[0.75rem] uppercase tracking-[0.42em] text-blush">{person.title.toUpperCase()}</p>
-            <p className="text-white">{person.company}</p>
+            <CompanyLogo logo={logos.orentOnDark} alt={person.company} height={46} maxWidth={180} chip={false} className="mt-3" />
             <div className="mt-6 flex items-center gap-3"><ScrollCue /><span className="text-[0.68rem] uppercase tracking-[0.3em]">Scroll</span></div>
           </div>
         </div>

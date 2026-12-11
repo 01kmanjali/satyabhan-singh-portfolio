@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { journey } from "@/content/profile";
 import { SplitHeading } from "@/components/ui/Reveal";
+import CompanyLogo from "@/components/ui/CompanyLogo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,6 +47,7 @@ export default function Journey() {
                 <p className="mt-3 font-display text-2xl italic text-white/80">{j.chapter}</p>
               </div>
               <div className="mt-10 lg:mt-0">
+                <CompanyLogo logo={j.logo} alt={`${j.company} logo`} height={j.logo.w / j.logo.h > 5 ? 20 : 28} maxWidth={170} className="mb-5" />
                 <h3 className="font-display text-3xl leading-tight md:text-4xl">{j.role}</h3>
                 <p className="mt-2 text-white/85">{j.company}</p>
                 <p className="mt-3 text-sm text-mist">{j.period}</p>

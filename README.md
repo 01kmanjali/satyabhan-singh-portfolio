@@ -49,7 +49,7 @@ There is one photograph, so this is depth-based parallax, not a 360° model. A h
 
 ## Content rules
 
-All text lives in [`content/profile.ts`](content/profile.ts). Only supplied facts are stated: name, roles, companies, dates, phone and website. The site shows no invented achievements, metrics, clients or company logos.
+All text lives in [`content/profile.ts`](content/profile.ts). Only supplied facts are stated: name, roles, companies, dates, phone and website. The site shows no invented achievements, metrics or clients. Company logos are real: Orent's were supplied by the client, and the others come from each company's own website (`public/images/logos/`).
 
 - **Email:** add it to `person.email` and it shows in Contact.
 - **LinkedIn:** add the correct profile URL to `person.linkedin` and it shows in Contact.

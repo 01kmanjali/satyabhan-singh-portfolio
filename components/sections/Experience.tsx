@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { experience } from "@/content/profile";
 import { SplitHeading } from "@/components/ui/Reveal";
+import CompanyLogo from "@/components/ui/CompanyLogo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,6 +41,7 @@ export default function Experience() {
                 <span aria-hidden="true" className={`absolute -left-[45px] top-12 hidden h-3.5 w-3.5 rounded-full border-2 bg-ink transition-all duration-500 md:block ${r.current ? "border-neon shadow-[0_0_18px_#F05BCB]" : "border-white/30 group-[.is-active]:border-neon group-[.is-active]:shadow-[0_0_14px_#F05BCB]"}`} />
                 <article className={`relative overflow-hidden rounded-3xl border p-7 transition-all duration-700 ease-luxe hover:-translate-y-1 md:p-9 ${r.current ? "border-neon/45 bg-gradient-to-br from-royal/25 via-plum to-ink shadow-[0_30px_80px_-40px_rgba(240,91,203,0.8)]" : "border-white/10 bg-white/[0.025] hover:border-neon/35 hover:bg-white/[0.045]"}`}>
                   <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-neon/20 opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-100" aria-hidden="true" />
+                  <CompanyLogo logo={r.logo} alt={`${r.company} logo`} height={r.logo.w / r.logo.h > 5 ? 24 : 36} maxWidth={200} className="mb-6 transition-transform duration-500 group-hover:scale-[1.04]" />
                   <p className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.22em] text-blush">
                     {r.period}
                     {r.current && <span className="rounded-full border border-neon/50 bg-neon/15 px-2.5 py-0.5 text-[0.6rem] tracking-[0.2em] text-white">Current</span>}
