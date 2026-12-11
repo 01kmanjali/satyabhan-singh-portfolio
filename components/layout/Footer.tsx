@@ -1,5 +1,6 @@
 import Logo from "./Logo";
-import { company, person } from "@/content/site";
+import { person } from "@/content/profile";
+import { NAV_LINKS } from "@/lib/nav";
 
 export default function Footer() {
   return (
@@ -7,11 +8,13 @@ export default function Footer() {
       <div className="mx-auto flex max-w-[1400px] flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <Logo />
         <nav aria-label="Footer" className="flex flex-wrap gap-6 text-sm text-mist">
-          {["About", "Products", "Projects", "Quality", "Contact"].map((l) => <a key={l} href={`#${l.toLowerCase()}`} className="hover:text-white">{l}</a>)}
+          {NAV_LINKS.slice(1).map((l) => <a key={l.href} href={l.href} className="hover:text-white">{l.label}</a>)}
         </nav>
-        <p className="text-xs text-mist/70">© {new Date().getFullYear()} {company.name} · Site for {person.name}</p>
+        <p className="text-xs text-mist/70">© {new Date().getFullYear()} {person.name}</p>
       </div>
-      <p className="mx-auto mt-8 max-w-[1400px] text-[0.7rem] text-mist/50">Product and application images are illustrative 3D renders created for this website.</p>
+      <p className="mx-auto mt-8 max-w-[1400px] text-[0.7rem] text-mist/50">
+        Industry images are illustrative 3D renders made for this portfolio. They show product categories, not products made by {person.name}.
+      </p>
     </footer>
   );
 }

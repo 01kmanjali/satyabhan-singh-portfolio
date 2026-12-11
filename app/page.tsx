@@ -5,9 +5,10 @@ import Preloader from "@/components/layout/Preloader";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/hero/Hero";
 import About from "@/components/sections/About";
-import Products from "@/components/sections/Products";
-import Projects from "@/components/sections/Projects";
-import Quality from "@/components/sections/Quality";
+import Experience from "@/components/sections/Experience";
+import Journey from "@/components/sections/Journey";
+import Expertise from "@/components/sections/Expertise";
+import Industry from "@/components/sections/Industry";
 import Contact from "@/components/sections/Contact";
 
 export default function Home() {
@@ -19,9 +20,10 @@ export default function Home() {
       <main id="main">
         <Hero />
         <About />
-        <Products />
-        <Projects />
-        <Quality />
+        <Experience />
+        <Journey />
+        <Expertise />
+        <Industry />
         <Contact />
       </main>
       <Footer />

@@ -2,14 +2,9 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import Logo from "./Logo";
+import { NAV_LINKS } from "@/lib/nav";
 
-const LINKS = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#products", label: "Products" },
-  { href: "#projects", label: "Projects" },
-  { href: "#contact", label: "Contact" },
-];
+const LINKS = NAV_LINKS;
 
 export default function Nav() {
   const { scrollY } = useScroll();
@@ -52,8 +47,8 @@ export default function Nav() {
           aria-label="Main"
           className={`mx-auto flex max-w-[1400px] items-center justify-between rounded-full px-5 transition-all duration-700 ease-luxe md:px-7 ${scrolled ? "glass py-2.5 shadow-[0_20px_60px_-30px_rgba(116,53,184,0.6)]" : "border border-transparent py-4"}`}
         >
-          <a href="#home" aria-label="Orent Lighting and Poles, home"><Logo compact={scrolled} /></a>
-          <ul className="hidden items-center gap-8 text-sm lg:flex">
+          <a href="#home" aria-label="Satyabhan Singh, home"><Logo compact={scrolled} /></a>
+          <ul className={`hidden items-center text-sm transition-all duration-700 lg:flex ${scrolled ? "gap-6" : "gap-8"}`}>
             {LINKS.map((l) => (
               <li key={l.href}>
                 <a href={l.href} aria-current={activeId === l.href.slice(1) ? "true" : undefined}
@@ -65,7 +60,7 @@ export default function Nav() {
             ))}
           </ul>
           <div className="flex items-center gap-2">
-            <a href="#contact" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">Get a Quote</a>
+            <a href="#contact" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">Let&apos;s Connect</a>
             <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-menu"
               className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 lg:hidden">
               <span className="flex flex-col gap-1.5"><i className="block h-px w-5 bg-white" /><i className="block h-px w-3.5 bg-white" /></span>
@@ -85,7 +80,7 @@ export default function Nav() {
               <button type="button" autoFocus onClick={() => setOpen(false)} aria-label="Close menu" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-xl">×</button>
             </div>
             <ul className="mt-14 space-y-2">
-              {[...LINKS, { href: "#contact", label: "Get a Quote" }].map((l, i) => (
+              {[...LINKS, { href: "#contact", label: "Let\u2019s Connect" }].map((l, i) => (
                 <motion.li key={l.label} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.06 }}>
                   <a href={l.href} onClick={() => setOpen(false)} className="h-display block py-1 text-5xl">{l.label}</a>
                 </motion.li>

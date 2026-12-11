@@ -5,14 +5,15 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { heroState } from "@/lib/heroState";
-import { useIsMobile, useReducedMotion } from "@/lib/useMedia";
-import { company, person } from "@/content/site";
+import { useIsMobile, useMedia, useReducedMotion } from "@/lib/useMedia";
+import { person } from "@/content/profile";
 import ScrollCue from "@/components/ui/ScrollCue";
 
 gsap.registerPlugin(ScrollTrigger);
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
-const SCENES = ["Portrait", "The Suit", "Perspective", "The Person", "The Light"];
+const SCENES = ["Portrait", "The Suit", "Depth", "The Person", "The Light"];
+const HEADLINE = ["Building Relationships.", "Creating Opportunities.", "Leading Growth."];
 
 function Lines({ lines, className = "" }: { lines: React.ReactNode[]; className?: string }) {
   return (
@@ -33,10 +34,11 @@ function StaticHero() {
         <Image src="/images/satyabhan-cutout.png" alt={`Portrait of ${person.name}`} fill priority sizes="(max-width: 768px) 100vw, 55vw" className="object-contain object-bottom opacity-90" />
       </div>
       <div className="relative z-10 max-w-xl">
-        <p className="eyebrow mb-6">{person.title} · {company.name}</p>
+        <p className="eyebrow mb-6">{person.title} · {person.company}</p>
         <h1 className="h-display text-6xl md:text-8xl">{person.firstName}<br /><span className="grad italic">{person.lastName}</span></h1>
-        <p className="mt-6 max-w-md text-mist">{person.intro}</p>
-        <div className="mt-8 flex flex-wrap gap-3"><a href="#products" className="btn-primary">Explore products</a><a href="#contact" className="btn-ghost">Get a quote</a></div>
+        <p className="mt-6 max-w-md text-lg text-white">{HEADLINE.join(" ")}</p>
+        <p className="mt-4 max-w-md text-mist">{person.summary}</p>
+        <div className="mt-8 flex flex-wrap gap-3"><a href="#experience" className="btn-primary">Explore My Journey</a><a href="#contact" className="btn-ghost">Let&apos;s Connect</a></div>
       </div>
     </section>
   );
@@ -45,6 +47,8 @@ function StaticHero() {
 export default function Hero() {
   const reduce = useReducedMotion();
   const mobile = useIsMobile();
+  const tablet = useMedia("(max-width: 1023px)");
+  const tier = mobile ? "low" : tablet ? "mid" : "high";
   const root = useRef<HTMLElement>(null);
   const [scene, setScene] = useState(0);
   const [active, setActive] = useState(true);
@@ -98,7 +102,7 @@ export default function Hero() {
   return (
     <section className={`hero ${mobile ? "is-mobile" : ""}`} id="home" ref={root} aria-label={`${person.name}, ${person.title}`}>
       <div className="hero-sticky">
-        <HeroScene active={active} mobile={mobile} />
+        <HeroScene active={active} tier={tier} />
         <div className="hero-vignette" />
 
         <div className="pointer-events-none absolute inset-0 px-[6vw]">
@@ -118,41 +122,42 @@ export default function Hero() {
               <Lines lines={[person.firstName, <em key="l" className="grad not-italic md:italic">{person.lastName}</em>]} />
             </h1>
             <div className="fade max-w-xs pb-3 text-sm leading-relaxed text-mist">
-              <p className="mb-1 text-[0.7rem] uppercase tracking-[0.3em] text-blush">{person.title}</p>
-              <p className="text-white">{company.name}</p>
-              <div className="mt-6 hidden items-center gap-3 md:flex"><ScrollCue /><span className="text-[0.68rem] uppercase tracking-[0.3em]">Scroll</span></div>
+              <p className="mb-1 text-[0.75rem] uppercase tracking-[0.42em] text-blush">{person.title.toUpperCase()}</p>
+              <p className="text-white">{person.company}</p>
+              <div className="mt-6 flex items-center gap-3"><ScrollCue /><span className="text-[0.68rem] uppercase tracking-[0.3em]">Scroll</span></div>
             </div>
           </div>
 
           {/* Scene 2 — suit */}
-          <div className="hero-cap cap-suit right-[6vw] top-1/2 max-w-md -translate-y-1/2 text-right max-md:inset-x-[6vw] max-md:bottom-[9vh] max-md:top-auto max-md:translate-y-0 max-md:text-left">
+          <div className="hero-cap cap-suit right-[6vw] top-1/2 max-w-md -translate-y-1/2 text-right max-lg:inset-x-[6vw] max-lg:bottom-[9vh] max-lg:top-auto max-lg:translate-y-0 max-lg:text-left max-lg:rounded-2xl max-lg:bg-ink/55 max-lg:p-5 max-lg:backdrop-blur-md">
             <p className="eyebrow mb-5 md:flex-row-reverse">The executive</p>
             <h2 className="h-display text-[clamp(2.4rem,5vw,4.8rem)]"><Lines lines={["Tailored for", <em key="b" className="grad">the boardroom.</em>]} /></h2>
-            <p className="mt-5 text-mist">Thirteen years across building materials and lighting, built on presence, preparation and follow-through.</p>
+            <p className="mt-5 text-mist">A career that began in 2013, across building materials and the lighting industry.</p>
           </div>
 
           {/* Scene 3 — perspective */}
-          <div className="hero-cap cap-turn left-[6vw] top-1/2 max-w-md -translate-y-1/2 max-md:inset-x-[6vw] max-md:bottom-[9vh] max-md:top-auto max-md:translate-y-0">
-            <p className="eyebrow mb-5">Every angle</p>
-            <h2 className="h-display text-[clamp(2.4rem,5vw,4.8rem)]"><Lines lines={["The whole picture", <em key="b" className="grad">of a project.</em>]} /></h2>
-            <p className="mt-5 text-mist">Product, marketing, channel and client: he sees how a lighting project is specified, won and delivered.</p>
+          <div className="hero-cap cap-turn left-[6vw] top-1/2 max-w-md -translate-y-1/2 max-lg:inset-x-[6vw] max-lg:bottom-[9vh] max-lg:top-auto max-lg:translate-y-0 max-lg:rounded-2xl max-lg:bg-ink/55 max-lg:p-5 max-lg:backdrop-blur-md">
+            <p className="eyebrow mb-5">Perspective</p>
+            <h2 className="h-display text-[clamp(2.4rem,5vw,4.8rem)]"><Lines lines={["Sales, marketing", <em key="b" className="grad">and leadership.</em>]} /></h2>
+            <p className="mt-5 text-mist">Six roles, one direction: from business development to Vice President.</p>
           </div>
 
           {/* Scene 4 — face reveal & introduction */}
-          <div className="hero-cap cap-face right-[6vw] top-1/2 max-w-lg -translate-y-1/2 max-md:inset-x-[6vw] max-md:bottom-[8vh] max-md:top-auto max-md:translate-y-0">
-            <p className="eyebrow mb-5">{person.title}</p>
-            <h2 className="h-display text-[clamp(2.8rem,6vw,6rem)]"><Lines lines={[person.name]} /></h2>
-            <p className="mt-5 leading-relaxed text-mist">{person.intro}</p>
+          <div className="hero-cap cap-face right-[6vw] top-1/2 max-w-lg -translate-y-1/2 max-lg:inset-x-[6vw] max-lg:bottom-[8vh] max-lg:top-auto max-lg:translate-y-0 max-lg:rounded-2xl max-lg:bg-ink/55 max-lg:p-5 max-lg:backdrop-blur-md">
+            <p className="eyebrow mb-5">{person.title} · {person.company}</p>
+            <h2 className="h-display text-[clamp(2.8rem,6vw,6rem)]"><Lines lines={[person.firstName, <em key="l" className="grad">{person.lastName}</em>]} /></h2>
+            <p className="mt-5 leading-relaxed text-mist">{person.summary}</p>
           </div>
 
-          {/* Scene 5 — brand & CTA */}
-          <div className="hero-cap cap-brand inset-x-[6vw] top-[14vh] text-center">
-            <div className="absolute left-1/2 top-1/2 -z-10 h-[140%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(8,6,13,0.75),transparent)]" aria-hidden="true" />
-            <p className="eyebrow mb-6 justify-center before:hidden">Decorative poles · Street · Architectural · Outdoor</p>
-            <h2 className="h-display text-[clamp(3.2rem,10vw,10rem)]"><Lines lines={[company.short, <em key="b" className="grad text-[0.5em]">Lighting and Poles</em>]} /></h2>
+          {/* Scene 5 — night lighting scene, statement & CTA */}
+          <div className="hero-cap cap-brand inset-x-[6vw] top-[13vh] text-center">
+            <div className="absolute left-1/2 top-1/2 -z-10 h-[140%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(8,6,13,0.78),transparent)]" aria-hidden="true" />
+            <p className="eyebrow mb-6 justify-center before:hidden">{person.name} · {person.title}</p>
+            <h2 className="h-display text-[clamp(2.4rem,6.4vw,6.6rem)]">
+              <Lines lines={[HEADLINE[0], <em key="b" className="grad">{HEADLINE[1]}</em>, HEADLINE[2]]} />
+            </h2>
             <div className="pointer-events-auto mt-10 flex flex-wrap justify-center gap-3">
-              <a href="#products" className="btn-primary">Explore products</a>
-              <a href="#contact" className="btn-ghost">Get a quote</a>
+              <a href="#experience" className="btn-primary">Explore My Journey</a>
             </div>
           </div>
         </div>
