@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { industry, person } from "@/content/profile";
+import { industry } from "@/content/profile";
 import { SplitHeading } from "@/components/ui/Reveal";
 
 /** Interactive category gallery. Images are real Unsplash photographs representative of each category, not products made by him. */
@@ -60,9 +60,6 @@ export default function Industry() {
                 <motion.div key={i + String(paused)} className="h-full origin-left bg-gradient-to-r from-royal to-neon" initial={{ scaleX: 0 }} animate={{ scaleX: paused ? 0 : 1 }} transition={{ duration: paused ? 0 : 5.2, ease: "linear" }} />
               </div>
             </div>
-            <p className="mt-4 text-xs text-mist/70">
-              Photo: <a href={cur.credit.url} target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 underline-offset-2 hover:text-white">{cur.credit.author}</a> on Unsplash. Representative photographs of each category, not products made by {person.name}.
-            </p>
           </div>
         </div>
       </div>
