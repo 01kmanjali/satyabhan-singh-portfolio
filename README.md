@@ -40,7 +40,7 @@ There is one photograph, so this is depth-based parallax, not a 360° model. A h
 - **Experience:** all six roles, most recent first. A vertical timeline fills as you scroll, the current role is highlighted, and the cards respond to hover. On mobile they become stacked cards.
 - **Professional Journey:** "From Business Development to Leadership." A pinned horizontal scroll from Business Development Manager (2013) to Vice President. On small screens it is a vertical list.
 - **Expertise:** seven areas, shown as tilt cards.
-- **Industry Expertise:** an interactive gallery of nine lighting categories with image transitions. The images are illustrative 3D renders made for this site. They show categories, not products made by him.
+- **Industry Expertise:** an interactive gallery of nine lighting categories with image transitions. The images are real photographs from Unsplash (free Unsplash License), credited in the gallery and listed below. They show categories, not products made by him.
 - **Contact:** "Let's Build Something Meaningful." with name, designation, a click-to-call phone number and the company website.
 
 | About | Journey | Industry |
@@ -106,5 +106,21 @@ components/layout/   Nav, Footer, Logo, Preloader, SmoothScroll, Cursor
 components/ui/       Reveal, TiltCard, ScrollCue
 content/profile.ts   all editable content
 lib/                 media hooks, nav links, 3D pole model
-public/images/       portrait, depth map, industry renders
+public/images/       portrait, depth map, industry photos, logos
 ```
+
+## Image credits
+
+Industry gallery photographs come from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license). They were cropped to 4:5 with a very light colour grade.
+
+| Category | Photographer | Source |
+| --- | --- | --- |
+| Decorative Lighting Poles | Ravi K | [Unsplash](https://unsplash.com/photos/DaynHxHkf3k) |
+| Octagonal Poles | Mukesh Naik | [Unsplash](https://unsplash.com/photos/PZK-dEVBF9g) |
+| High Mast Poles | Everest Louis | [Unsplash](https://unsplash.com/photos/1MFFxKafcu0) |
+| Garden Lighting | Stefan Hiienurm | [Unsplash](https://unsplash.com/photos/tfNRLxMuoW8) |
+| Landscape Lighting | Manuel Tavarez Lora | [Unsplash](https://unsplash.com/photos/rF_cxyH5H-Y) |
+| Post Top Luminaires | Oxa Roxa | [Unsplash](https://unsplash.com/photos/hv13s2lfCJ0) |
+| Street Lighting | Mikhail Arefiev | [Unsplash](https://unsplash.com/photos/8QWuXfJhN8k) |
+| Architectural Lighting | houquan zhu | [Unsplash](https://unsplash.com/photos/PcbNQ3_sJdE) |
+| Outdoor LED Lighting | engin akyurt | [Unsplash](https://unsplash.com/photos/wN88lyVXtO0) |

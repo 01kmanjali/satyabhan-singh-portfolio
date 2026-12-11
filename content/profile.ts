@@ -68,15 +68,15 @@ export const expertise = [
   { title: "Leadership & Business Growth", text: "Two Vice President roles in lighting and poles, responsible for the direction and growth of the business." },
 ];
 
-/** Product categories associated with his industry experience. Images are illustrative renders, not his products. */
+/** Product categories associated with his industry experience. Images are real photographs from Unsplash (free Unsplash License), representative of each category, not his products. */
 export const industry = [
-  { name: "Decorative Lighting Poles", text: "Ornamental poles with scroll arms and lantern heads for promenades and heritage streets.", image: "/images/industry/decorative-poles.jpg" },
-  { name: "Octagonal Poles", text: "Tapered octagonal steel poles, a workhorse for road and area lighting.", image: "/images/industry/octagonal-poles.jpg" },
-  { name: "High Mast Poles", text: "Very tall masts with rings of floodlights for junctions, yards and open grounds.", image: "/images/industry/high-mast-poles.jpg" },
-  { name: "Garden Lighting", text: "Bollards and low-level lights that guide paths and soften gardens after dark.", image: "/images/industry/garden-lighting.jpg" },
-  { name: "Landscape Lighting", text: "Uplights and accents that pick out trees, planting and features.", image: "/images/industry/landscape-lighting.jpg" },
-  { name: "Post Top Luminaires", text: "Globe and lantern heads mounted on short poles for walkways and plazas.", image: "/images/industry/post-top-luminaires.jpg" },
-  { name: "Street Lighting", text: "Outreach-arm poles with LED heads for roads, estates and campuses.", image: "/images/industry/street-lighting.jpg" },
-  { name: "Architectural Lighting", text: "Wall washers, uplights and linear accents that reveal facades and monuments.", image: "/images/industry/architectural-lighting.jpg" },
-  { name: "Outdoor LED Lighting", text: "Efficient LED floods, wall packs and area lights for outdoor spaces.", image: "/images/industry/outdoor-led-lighting.jpg" },
+  { name: "Decorative Lighting Poles", text: "Ornamental poles with scroll arms and lantern heads for promenades and heritage streets.", image: "/images/industry/decorative-poles.jpg", credit: { author: "Ravi K", url: "https://unsplash.com/photos/DaynHxHkf3k" } },
+  { name: "Octagonal Poles", text: "Tapered octagonal steel poles, a workhorse for road and area lighting.", image: "/images/industry/octagonal-poles.jpg", credit: { author: "Mukesh Naik", url: "https://unsplash.com/photos/PZK-dEVBF9g" } },
+  { name: "High Mast Poles", text: "Very tall masts with rings of floodlights for junctions, yards and open grounds.", image: "/images/industry/high-mast-poles.jpg", credit: { author: "Everest Louis", url: "https://unsplash.com/photos/1MFFxKafcu0" } },
+  { name: "Garden Lighting", text: "Bollards and low-level lights that guide paths and soften gardens after dark.", image: "/images/industry/garden-lighting.jpg", credit: { author: "Stefan Hiienurm", url: "https://unsplash.com/photos/tfNRLxMuoW8" } },
+  { name: "Landscape Lighting", text: "Uplights and accents that pick out trees, planting and features.", image: "/images/industry/landscape-lighting.jpg", credit: { author: "Manuel Tavarez Lora", url: "https://unsplash.com/photos/rF_cxyH5H-Y" } },
+  { name: "Post Top Luminaires", text: "Globe and lantern heads mounted on short poles for walkways and plazas.", image: "/images/industry/post-top-luminaires.jpg", credit: { author: "Oxa Roxa", url: "https://unsplash.com/photos/hv13s2lfCJ0" } },
+  { name: "Street Lighting", text: "Outreach-arm poles with LED heads for roads, estates and campuses.", image: "/images/industry/street-lighting.jpg", credit: { author: "Mikhail Arefiev", url: "https://unsplash.com/photos/8QWuXfJhN8k" } },
+  { name: "Architectural Lighting", text: "Wall washers, uplights and linear accents that reveal facades and monuments.", image: "/images/industry/architectural-lighting.jpg", credit: { author: "houquan zhu", url: "https://unsplash.com/photos/PcbNQ3_sJdE" } },
+  { name: "Outdoor LED Lighting", text: "Efficient LED floods, wall packs and area lights for outdoor spaces.", image: "/images/industry/outdoor-led-lighting.jpg", credit: { author: "engin akyurt", url: "https://unsplash.com/photos/wN88lyVXtO0" } },
 ];

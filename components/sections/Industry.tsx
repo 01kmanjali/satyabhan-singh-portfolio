@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { industry, person } from "@/content/profile";
 import { SplitHeading } from "@/components/ui/Reveal";
 
-/** Interactive category gallery. Images are illustrative renders of each category, not products made by him. */
+/** Interactive category gallery. Images are real Unsplash photographs representative of each category, not products made by him. */
 export default function Industry() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -45,7 +45,7 @@ export default function Industry() {
                 <motion.div key={cur.image} className="absolute inset-0"
                   initial={{ clipPath: "inset(0 0 0 100%)", scale: 1.12 }} animate={{ clipPath: "inset(0 0 0 0%)", scale: 1 }} exit={{ opacity: 0 }}
                   transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}>
-                  <Image src={cur.image} alt={`Illustrative render: ${cur.name.toLowerCase()} at night`} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+                  <Image src={cur.image} alt={`Photograph of ${cur.name.toLowerCase()}`} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
                 </motion.div>
               </AnimatePresence>
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent p-7 pt-28">
@@ -60,7 +60,9 @@ export default function Industry() {
                 <motion.div key={i + String(paused)} className="h-full origin-left bg-gradient-to-r from-royal to-neon" initial={{ scaleX: 0 }} animate={{ scaleX: paused ? 0 : 1 }} transition={{ duration: paused ? 0 : 5.2, ease: "linear" }} />
               </div>
             </div>
-            <p className="mt-4 text-xs text-mist/70">Illustrative 3D renders of each category, made for this portfolio. They are not products made by {person.name}.</p>
+            <p className="mt-4 text-xs text-mist/70">
+              Photo: <a href={cur.credit.url} target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 underline-offset-2 hover:text-white">{cur.credit.author}</a> on Unsplash. Representative photographs of each category, not products made by {person.name}.
+            </p>
           </div>
         </div>
       </div>

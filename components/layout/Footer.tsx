@@ -13,7 +13,7 @@ export default function Footer() {
         <p className="text-xs text-mist/70">© {new Date().getFullYear()} {person.name}</p>
       </div>
       <p className="mx-auto mt-8 max-w-[1400px] text-[0.7rem] text-mist/50">
-        Industry images are illustrative 3D renders made for this portfolio. They show product categories, not products made by {person.name}.
+        Industry images are photographs from Unsplash, used under the Unsplash License. They show product categories, not products made by {person.name}.
       </p>
     </footer>
   );
