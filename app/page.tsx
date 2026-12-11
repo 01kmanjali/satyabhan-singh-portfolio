@@ -1,24 +1,30 @@
-import SmoothScroll from "@/components/SmoothScroll";
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Products from "@/components/Products";
-import Contact from "@/components/Contact";
-import Cursor from "@/components/Cursor";
+import SmoothScroll from "@/components/layout/SmoothScroll";
+import Nav from "@/components/layout/Nav";
+import Cursor from "@/components/layout/Cursor";
+import Preloader from "@/components/layout/Preloader";
+import Footer from "@/components/layout/Footer";
+import Hero from "@/components/hero/Hero";
+import About from "@/components/sections/About";
+import Products from "@/components/sections/Products";
+import Projects from "@/components/sections/Projects";
+import Quality from "@/components/sections/Quality";
+import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return (
     <SmoothScroll>
+      <Preloader />
       <Cursor />
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
         <About />
-        <Experience />
         <Products />
+        <Projects />
+        <Quality />
         <Contact />
       </main>
+      <Footer />
     </SmoothScroll>
   );
 }

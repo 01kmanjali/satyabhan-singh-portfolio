@@ -1,26 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, Inter } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 
-const display = Syne({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["300", "400", "500", "600"], style: ["normal", "italic"], variable: "--font-cormorant" });
+const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 
 export const metadata: Metadata = {
-  title: "Satyabhan Singh | Vice President, Orent Lighting and Poles",
-  description:
-    "Portfolio of Satyabhan Singh, Vice President at Orent Lighting and Poles. Decorative poles, outdoor and architectural lighting.",
-  openGraph: {
-    title: "Satyabhan Singh | Vice President",
-    description: "Decorative poles, outdoor and architectural lighting.",
-    images: ["/images/satyabhan-original.png"],
-  },
+  title: "Orent Lighting and Poles | Satyabhan Singh, Vice President",
+  description: "Decorative poles, street lighting, architectural and outdoor lighting. Meet Satyabhan Singh, Vice President at Orent Lighting and Poles.",
+  openGraph: { title: "Orent Lighting and Poles", description: "Decorative poles, street, architectural and outdoor lighting.", images: ["/images/renders/scene-boulevard.jpg"] },
 };
-
-export const viewport: Viewport = { themeColor: "#07040c" };
+export const viewport: Viewport = { themeColor: "#08060D", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );

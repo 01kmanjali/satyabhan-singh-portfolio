@@ -11,7 +11,7 @@ export default function Cursor() {
     const move = (e: MouseEvent) => {
       xTo(e.clientX); yTo(e.clientY);
       const t = e.target as HTMLElement;
-      el.classList.toggle("big", !!t.closest("a, button, .product, .job-card"));
+      el.classList.toggle("big", !!t.closest("a, button, article, [role=tab]"));
     };
     window.addEventListener("mousemove", move);
     return () => window.removeEventListener("mousemove", move);

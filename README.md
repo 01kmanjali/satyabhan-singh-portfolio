@@ -1,78 +1,61 @@
-# Satyabhan Singh — Portfolio
+# Orent Lighting and Poles — Satyabhan Singh
 
-A cinematic, fully animated portfolio for **Satyabhan Singh**, Vice President at **Orent Lighting and Poles**.
-Black, purple and pink theme, built with Next.js, three.js (React Three Fiber) and GSAP ScrollTrigger.
+A cinematic, fully animated corporate site for **Orent Lighting and Poles**, led by **Satyabhan Singh** (Vice President).
+Dark luxury editorial design in `#08060D`, `#190D2B`, `#7435B8`, `#F05BCB`, `#F6B8E5` and white.
+
+**Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · three.js · React Three Fiber · Drei · postprocessing ·
+GSAP + ScrollTrigger · Framer Motion · Lenis · Lottie.
 
 ![Hero](docs/screenshots/hero-000.jpg)
 
-## The scroll-driven hero
+| | |
+| --- | --- |
+| ![Suit](docs/screenshots/hero-030.jpg) | ![Perspective](docs/screenshots/hero-050.jpg) |
+| ![Face](docs/screenshots/hero-074.jpg) | ![Light](docs/screenshots/hero-100.jpg) |
 
-As you scroll, the camera tells a five-scene story:
+## The 5-scene hero
 
 | Scene | What happens |
 | --- | --- |
-| 01 Portrait | The full portrait appears with a hologram scan reveal |
-| 02 The Suit | The camera dives in on the coat, shirt and tie |
-| 03 360° Turn | The camera orbits the portrait with rim lights, echo silhouettes and a particle storm |
-| 04 The Face | Slow push in to the face |
-| 05 The Leader | Pull back; current role and company appear |
+| 1 Portrait | Full portrait with a hologram reveal, purple/pink rim light, floating particles, name and designation |
+| 2 The suit | Camera glides in to the coat, shirt and tie |
+| 3 Perspective | Subtle perspective rotation with foreground, subject and background depth layers |
+| 4 The person | Push in to the face; name and a short introduction |
+| 5 The light | The portrait dissolves into light and the camera lands on a boulevard of decorative poles that switch on one by one; brand and CTAs appear |
 
-| | |
-| --- | --- |
-| ![Suit](docs/screenshots/hero-030.jpg) | ![Turn](docs/screenshots/hero-050.jpg) |
-| ![Face](docs/screenshots/hero-084.jpg) | ![Mobile](docs/screenshots/mobile.jpg) |
+### Honest note on "3D"
+There is one front-facing photo, so a true 360° view is impossible. The background was removed, a depth map gives the
+cut-out real relief on a dense mesh, and the camera moves around that relief (depth-map parallax). The rotation is kept
+subtle so the illusion holds. A turntable photo set (24–36 angles) or a 3D scan can replace it later.
 
-### About the "360°" view
-
-Only one front-facing studio photo exists, so a true 360° turnaround (seeing his back or side) is not possible.
-The effect is built like this instead:
-
-1. The background was removed from the photo (`rembg`, ISNet model).
-2. A soft depth map was generated from the silhouette, with extra depth at the face.
-3. The cut-out is drawn on a 320×320 subdivided plane, and the depth map pushes its vertices forward,
-   so the figure has real 3D relief.
-4. The camera orbits about ±47° around that relief. Depth-based rim lighting, coloured echo layers and
-   scanlines sell the turn without showing the flat edges.
-
-For a real 360° view, shoot a turntable sequence (24 to 36 photos around him) or a short video orbit; it
-can be swapped into the same scroll scene.
-
-To use a new photo, run `python scripts/prepare_portrait.py photo.png` (see the script for setup).
+To use a new photo: `python scripts/prepare_portrait.py photo.png`.
 
 ## Sections
+- **Navbar**: transparent, turns to glass on scroll, hides on scroll down, active-section dot, accessible mobile menu.
+- **About**: profile, company introduction, vision, highlights (all derived from the supplied career history), 6-role timeline.
+- **Products**: decorative poles, street lighting, garden, architectural, customized; 3D tilt cards and an "Explore product" dialog.
+- **Projects & applications**: pinned horizontal gallery with image masks, plus a before/after (unlit vs lit) slider.
+- **Manufacturing & quality**: material, finish, durability, customization (guidance only, no invented capabilities or stats).
+- **Contact**: validated enquiry form that opens a pre-filled WhatsApp message, phone, WhatsApp CTA, website.
 
-- **About**: intro with scroll-lit text, skills, stats
-- **Experience**: animated timeline of all six roles (2013 to present)
-- **Products**: interactive 3D heritage decorative pole plus product categories
-- **Contact**: phone, company website, marquee
+## Content rules
+All copy is in [`content/site.ts`](content/site.ts). No certifications, clients, projects, locations or statistics are invented.
+**Product and application images are illustrative 3D renders** made for this site (labelled on the page); replace them with real
+photography when available. `email`, `address` and `socials` are empty, so they are hidden; fill them in to show them.
 
-![Experience](docs/screenshots/experience.jpg)
-![Products](docs/screenshots/products.jpg)
+## Accessibility & performance
+Skip link, keyboard-operable menu, dialog and slider, visible focus, labelled form errors. `prefers-reduced-motion` gets a static
+hero and no smooth scroll. Mobile gets a lighter hero (fewer particles, no echo layers, lower DPR, shorter scroll). 3D is lazy-loaded
+with `next/dynamic` and the WebGL loop pauses when the hero is off screen. Images use `next/image`.
 
-## Editing content
-
-All text lives in [`content/profile.ts`](content/profile.ts).
-Anything in **[square brackets]** is a placeholder and shows on the page with a pink dashed outline.
-Replace these with real, verified details (achievements, email, LinkedIn, project counts) before sharing the site.
-
-## Run locally
-
+## Run
 ```bash
 npm install
 npm run dev     # http://localhost:3000
 npm run build && npm start
 ```
 
-Requires Node.js 20 or later.
-
 ## Deploy on Vercel
-
-1. Go to <https://vercel.com/new> and sign in with GitHub.
-2. Import this repository. Vercel detects Next.js automatically; keep the defaults.
-3. Click **Deploy**. Every push to `main` redeploys.
-4. Optional: add a custom domain under Project → Settings → Domains.
-
-## Tech
-
-Next.js 16 (App Router) · React 19 · three.js · @react-three/fiber · @react-three/drei ·
-@react-three/postprocessing (bloom, chromatic aberration) · GSAP ScrollTrigger · Lenis smooth scrolling.
+1. Go to <https://vercel.com/new> and import this repository.
+2. Keep the detected Next.js defaults and click **Deploy**.
+3. Optional: add the company domain under Project → Settings → Domains.
