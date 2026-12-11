@@ -3,7 +3,7 @@ import Nav from "@/components/layout/Nav";
 import Cursor from "@/components/layout/Cursor";
 import Preloader from "@/components/layout/Preloader";
 import Footer from "@/components/layout/Footer";
-import Hero from "@/components/hero/Hero";
+import CinematicPortraitHero from "@/components/hero/cinematic/CinematicPortraitHero";
 import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
 import Journey from "@/components/sections/Journey";
@@ -18,7 +18,7 @@ export default function Home() {
       <Cursor />
       <Nav />
       <main id="main">
-        <Hero />
+        <CinematicPortraitHero />
         <About />
         <Experience />
         <Journey />

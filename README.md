@@ -4,19 +4,30 @@ A personal portfolio for **Satyabhan Singh, Vice President at Orent Lighting and
 
 ![Hero, night lighting scene](docs/screenshots/05-hero-night-lighting.jpg)
 
-## The hero: five scroll scenes
+## The hero: `CinematicPortraitHero`
 
-The hero section is pinned. Scroll progress drives one WebGL scene (three.js through React Three Fiber) with a GSAP ScrollTrigger timeline on top.
+[`components/hero/cinematic/`](components/hero/cinematic) holds a full-screen hero, pinned and scrubbed by GSAP ScrollTrigger and managed with `@gsap/react` (`useGSAP`). A single timeline tweens a plain state object ([`state.ts`](components/hero/cinematic/state.ts)), and the React Three Fiber frame loop reads that object. So scrolling never re-renders React, and everything plays back in reverse when you scroll up.
 
-| Scene | What happens |
+| Scroll | What happens |
 | --- | --- |
-| 1. Portrait | Full portrait with a rim light and particles. Name, "VICE PRESIDENT" and an animated scroll cue. |
-| 2. Suit | The camera moves in on the suit, with layered depth. |
-| 3. Depth | Depth-map displacement separates him from the background, and the camera makes a small orbit. |
-| 4. Face | Close-up on the face, a purple light sweep, then name and designation. |
-| 5. Night lighting | He dissolves into a night street of decorative poles and uplit building facades. "Building Relationships. Creating Opportunities. Leading Growth." with an "Explore My Journey" button. |
+| 0–20% | The full portrait, with a rim light, particles, the name and "VICE PRESIDENT". |
+| 20–40% | The camera moves in to the suit. |
+| 40–60% | Depth parallax: the camera orbits about 15° around the depth-displaced relief, and the foreground and background layers defocus. |
+| 60–80% | A face close-up with a purple key light and a light sweep. |
+| 80–100% | The portrait dissolves into a night architectural lighting scene. Decorative poles light up and uplights wash the building facades. |
 
-**About the portrait.** The original photo is the only source of truth. `scripts/prepare_portrait.py` cuts it out and estimates a depth map. The page then displaces a plane with that depth map, so the camera can move around him a little. It is not a 360° model: one photograph can't honestly make one, and his face and features are never generated or changed.
+**Layers ([`PortraitStage.tsx`](components/hero/cinematic/PortraitStage.tsx)), back to front:**
+
+1. **Background:** a studio backdrop shader, plus far bokeh.
+2. **Subject:** the background-removed portrait on a 320×320 segment plane. A custom GLSL vertex shader displaces it with a depth map. Normals come from the depth gradient, so the light and rim follow the real relief of his face, lapels and arms.
+3. **Foreground:** near bokeh, dust and light shafts.
+4. **Environment:** the night street with poles and lit facades ([`Architecture.tsx`](components/hero/cinematic/Architecture.tsx)).
+
+**Assets.** The original photo is used unchanged. `scripts/prepare_portrait.py` makes the cutout. `scripts/make_depth.py` estimates the depth map with Depth Anything V2 (small, ONNX). The model only reads the photo.
+
+There is one photograph, so this is depth-based parallax, not a 360° model. A higher-resolution original would sharpen the face close-up, and photos from several angles would allow genuine rotation.
+
+**Devices.** On phones and portrait tablets, the captions become cards at the bottom and he is framed above them. Phones also use a lighter mesh and fewer particles. With reduced motion, or without WebGL, a static hero is shown instead.
 
 | Portrait | Suit | Depth | Face |
 | --- | --- | --- | --- |
@@ -56,9 +67,9 @@ The hero adjusts to the device:
 
 | Device | Hero |
 | --- | --- |
-| Desktop (1024px and up) | The full scene, foreground bokeh and portrait echoes. |
-| Tablet | Fewer particles, no echoes, and captions move to the bottom. |
-| Mobile | Lower pixel ratio, fewer poles and particles, a shorter scroll and a simpler zoom. |
+| Desktop and landscape tablet | The full scene, foreground bokeh, and a lens shift that keeps him beside the captions. |
+| Portrait tablet | Captions become bottom cards, and he is framed above them. |
+| Mobile | Lower pixel ratio, a lighter mesh, fewer poles and particles, and a shorter scroll. |
 
 On every device:
 
@@ -67,6 +78,7 @@ On every device:
 - The render loop stops when the hero is off-screen.
 - Geometries and materials are disposed when the scene unmounts.
 - Animation state is shared through a plain object, so the frame loop never causes React re-renders.
+- `useGSAP` reverts the timeline, its ScrollTrigger and the pin on unmount.
 - Images use `next/image` with fixed aspect boxes, so there is no layout shift.
 
 ## Develop
@@ -88,11 +100,11 @@ python scripts/prepare_portrait.py
 
 ```
 app/                 layout, page, global styles, icon
-components/hero/     Hero (scroll timeline, captions) and HeroScene (WebGL)
+components/hero/cinematic/  CinematicPortraitHero, PortraitStage (WebGL), Architecture, state
 components/sections/ About, Experience, Journey, Expertise, Industry, Contact
 components/layout/   Nav, Footer, Logo, Preloader, SmoothScroll, Cursor
 components/ui/       Reveal, TiltCard, ScrollCue
 content/profile.ts   all editable content
-lib/                 shared hero state, media hooks, nav links, 3D pole model
+lib/                 media hooks, nav links, 3D pole model
 public/images/       portrait, depth map, industry renders
 ```
